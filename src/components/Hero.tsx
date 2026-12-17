@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Terminal, Cpu, Database, Network, ChevronRight, Activity, 
+  Terminal, ChevronRight, Activity, 
   Code2, User, ShieldCheck, Flower2, ChevronDown 
 } from "lucide-react";
+import SkillsCloud from "./SkillsCloud";
 
 export default function Hero() {
   const [isInitializing, setIsInitializing] = useState(true);
@@ -170,119 +171,14 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* ================= RIGHT COLUMN: THE COMPOSITE MONITOR (desktop lg+ only) ================= */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+          {/* ================= RIGHT COLUMN: TECHNICAL ARSENAL ================= */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 3.5 }}
-            className="hidden lg:flex relative w-full lg:h-[500px] items-center justify-end"
+            transition={{ duration: 0.7, delay: 3.4 }}
+            className="relative w-full flex items-center justify-center mt-4 lg:mt-0"
           >
-            {/* Glowing Background Orb */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 2, delay: 3.5 }}
-              className="absolute w-72 h-72 bg-accent/20 dark:bg-accent/10 rounded-full blur-[80px] lg:right-10" 
-            />
-
-            {/* MAIN GLASS PANEL (System Architecture) */}
-            <motion.div
-              animate={{ y: [-8, 8, -8] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-20 w-full max-w-sm rounded-2xl bg-card/60 backdrop-blur-xl border border-accent/30 shadow-2xl dark:shadow-[0_0_30px_rgba(255,128,171,0.05)] p-6 overflow-hidden"
-            >
-              {/* Top Bar */}
-              <div className="flex justify-between items-center mb-6 pb-4 border-b border-accent/20">
-                <div className="flex items-center gap-2 text-foreground/80">
-                  <Cpu className="w-4 h-4 text-accent" />
-                  <span className="font-mono text-xs font-bold tracking-wider">SYSTEM_ARCHITECTURE</span>
-                </div>
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                </div>
-              </div>
-
-              {/* Live Data Nodes */}
-              <div className="space-y-5 font-mono text-xs md:text-sm">
-                <div className="flex items-start gap-3 group cursor-default">
-                  <div className="mt-0.5 p-1.5 bg-background rounded-md border border-accent/30 group-hover:border-accent transition-colors"><Code2 className="w-4 h-4 text-accent" /></div>
-                  <div>
-                    <div className="text-foreground/50 mb-0.5 text-[10px] md:text-xs">&gt;&nbsp;Core_Engine.mount()</div>
-                    <div className="text-foreground font-semibold">Next.js 16 x TypeScript</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3 group cursor-default">
-                  <div className="mt-0.5 p-1.5 bg-background rounded-md border border-accent/30 group-hover:border-accent transition-colors"><Database className="w-4 h-4 text-accent" /></div>
-                  <div>
-                    <div className="text-foreground/50 mb-0.5 text-[10px] md:text-xs">&gt;&nbsp;AI_Subsystem.init()</div>
-                    <div className="text-foreground font-semibold">Gemini Flash / LLM Prompts</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 group cursor-default">
-                  <div className="mt-0.5 p-1.5 bg-background rounded-md border border-accent/30 group-hover:border-accent transition-colors"><Network className="w-4 h-4 text-accent" /></div>
-                  <div>
-                    <div className="text-foreground/50 mb-0.5 text-[10px] md:text-xs">&gt;&nbsp;Security_Protocol.verify()</div>
-                    <div className="text-green-500 font-semibold drop-shadow-[0_0_8px_rgba(34,197,94,0.4)]">Zero-Trust Secured</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Compiling Bar */}
-              <div className="mt-8 pt-5 border-t border-accent/20">
-                <div className="flex justify-between text-[10px] mb-2 font-mono text-foreground/60 font-semibold uppercase tracking-widest">
-                  <span>Compiling Future</span>
-                  <span className="text-accent">99%</span>
-                </div>
-                <div className="h-1.5 w-full bg-background/80 rounded-full overflow-hidden border border-accent/20">
-                  <motion.div
-                    initial={{ width: "0%" }}
-                    animate={{ width: "99%" }}
-                    transition={{ duration: 2, ease: "easeOut", delay: 4.0 }}
-                    className="h-full bg-gradient-to-r from-accent/50 to-accent rounded-full relative"
-                  >
-                    <motion.div 
-                      animate={{ x: ["-100%", "200%"] }}
-                      transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                      className="absolute inset-0 bg-white/40 w-1/2 skew-x-12" 
-                    />
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* SECONDARY GLASS PANEL (Live Metrics) - Floating behind */}
-            <motion.div
-              animate={{ y: [10, -10, 10] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute z-10 -right-4 -bottom-6 md:-right-8 md:-bottom-2 w-56 rounded-2xl bg-card/80 backdrop-blur-2xl border border-accent/30 shadow-xl dark:shadow-[0_0_20px_rgba(255,128,171,0.05)] p-5 hidden sm:block"
-            >
-              <div className="flex justify-between items-center mb-3">
-                <div className="text-[10px] font-mono font-bold text-foreground/60 uppercase tracking-widest">Live Metrics</div>
-                <Activity className="w-3 h-3 text-accent" />
-              </div>
-              
-              <div className="flex items-end gap-2 mb-4">
-                <div className="text-3xl font-black text-accent leading-none">~O(1)</div>
-                <div className="text-xs text-foreground/60 font-semibold mb-0.5">Complexity</div>
-              </div>
-
-              {/* Animated Equalizer Graph */}
-              <div className="flex gap-1.5 h-10 items-end justify-between">
-                {[40, 70, 45, 90, 60, 85, 50, 100].map((h, i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ height: [`${h}%`, `${h > 50 ? h - 30 : h + 30}%`, `${h}%`] }}
-                    transition={{ duration: 1.5 + i * 0.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-full bg-gradient-to-t from-accent/20 to-accent/80 rounded-sm"
-                  />
-                ))}
-              </div>
-            </motion.div>
-
+            <SkillsCloud />
           </motion.div>
         </div>
 

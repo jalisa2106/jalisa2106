@@ -43,7 +43,7 @@ const Navbar = () => {
   const navLinks = [
     { name: "About", href: "#about" },
     { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
+    { name: "Skills", href: "#skills", mobileOnly: true },
     { name: "Work", href: "#work" },
     { name: "Hackathons", href: "#hackathons" },
     { name: "Contributions", href: "#contributions" },
@@ -71,19 +71,21 @@ const Navbar = () => {
 
         {/* Desktop Navigation Links */}
         <div className="hidden lg:flex items-center gap-5 text-sm font-semibold">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`transition-colors duration-200 ${
-                activeSection === link.href.substring(1)
-                  ? "text-accent drop-shadow-[0_0_8px_rgba(216,17,89,0.4)] dark:drop-shadow-[0_0_10px_rgba(255,128,171,0.8)]"
-                  : "text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)]"
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks
+            .filter((link) => !link.mobileOnly)
+            .map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`transition-colors duration-200 ${
+                  activeSection === link.href.substring(1)
+                    ? "text-accent drop-shadow-[0_0_8px_rgba(216,17,89,0.4)] dark:drop-shadow-[0_0_10px_rgba(255,128,171,0.8)]"
+                    : "text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)]"
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
         </div>
 
         {/* Social Icons + Theme Toggle + Mobile Menu Toggle */}

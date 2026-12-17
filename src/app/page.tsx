@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
-import SkillsCloud from "@/components/SkillsCloud";
 // import BentoGrid from "@/components/BentoGrid";
 import PetalProjects from "@/components/PetalProjects";
 import Hackathons from "@/components/Hackathons";
@@ -20,7 +19,6 @@ export default function Home() {
         <Hero />
         <About />
         <Experience />
-        <SkillsCloud />
         {/* <Bentogrid /> */}
         <PetalProjects />
         <Hackathons />
