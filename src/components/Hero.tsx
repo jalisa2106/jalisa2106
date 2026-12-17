@@ -4,14 +4,11 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Terminal, Cpu, Database, Network, ChevronRight, Activity, 
-  Code2, User, ShieldCheck, Flower2, ChevronDown, AlertTriangle 
+  Code2, User, ShieldCheck, Flower2, ChevronDown 
 } from "lucide-react";
-import { useTheme } from "next-themes";
 
 export default function Hero() {
   const [isInitializing, setIsInitializing] = useState(true);
-  const [isGlitching, setIsGlitching] = useState(false);
-  const { theme, setTheme } = useTheme();
 
   // Manage Initialization, Scroll Locking, and Force-to-Top
   useEffect(() => {
@@ -32,19 +29,6 @@ export default function Hero() {
       document.body.style.overflow = "";
     };
   }, []);
-
-  // Intense Glitch Theme Swap Handler
-  const handleSystemReboot = () => {
-    if (isGlitching) return; // Prevent spam clicking
-
-    setIsGlitching(true);
-    
-    // Extended delay to 1 full second for a violent glitch effect
-    setTimeout(() => {
-      setTheme(theme === "dark" ? "light" : "dark");
-      setIsGlitching(false);
-    }, 1000); // 1000ms glitch duration
-  };
 
   // Smooth scroll handler for the bounce arrow
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
@@ -111,26 +95,7 @@ export default function Hero() {
       </AnimatePresence>
 
       {/* ================= HERO SECTION ================= */}
-      {/* Glitch wrap - Extreme shaking, screen tearing, and color corruption during reboot */}
-      <motion.section 
-        animate={isGlitching ? { 
-          x: [0, -15, 20, -20, 15, -10, 10, -15, 0], 
-          y: [0, 8, -12, 10, -15, 8, -10, 5, 0], 
-          skewX: [0, -10, 12, -15, 10, -5, 8, -10, 0],
-          scale: [1, 1.05, 0.95, 1.08, 0.96, 1.02, 0.98, 1.04, 1],
-          filter: [
-            "hue-rotate(0deg) invert(0%) blur(0px)", 
-            "hue-rotate(90deg) invert(20%) blur(2px)", 
-            "hue-rotate(-180deg) invert(10%) blur(1px)", 
-            "hue-rotate(270deg) invert(30%) blur(4px)", 
-            "hue-rotate(0deg) invert(0%) blur(0px)"
-          ] 
-        } : {
-          x: 0, y: 0, skewX: 0, scale: 1, filter: "hue-rotate(0deg) invert(0%) blur(0px)"
-        }}
-        transition={{ duration: 1, ease: "easeInOut" }}
-        className="relative min-h-[calc(100dvh-96px)] w-full flex items-center justify-center z-10 overflow-hidden"
-      >
+      <section className="relative min-h-[calc(100dvh-96px)] w-full flex items-center justify-center z-10 overflow-hidden">
         
         {/* Background Blueprint Grid (desktop lg+ only) */}
         <motion.div 
@@ -147,65 +112,17 @@ export default function Hero() {
           {/* ================= LEFT COLUMN: THE NARRATIVE ================= */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left mt-8 lg:mt-0 relative z-20">
             
-            {/* INTERACTIVE SYS.INIT EASTER EGG CONTAINER */}
+            {/* SYSTEM IDENTITY BADGE */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 3.1 }} 
               className="flex flex-col items-center lg:items-start mb-6 lg:mb-8"
             >
-              {/* STYLISH FLOATING HINT WITH CASCADING ARROWS */}
-              <div className="flex flex-col items-center mb-3">
-                <motion.span 
-                  animate={{ y: [0, -3, 0] }}
-                  transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-                  className="text-[10px] md:text-xs font-mono tracking-[0.2em] font-bold uppercase text-accent/80 dark:text-accent dark:drop-shadow-[0_0_8px_rgba(255,128,171,0.8)]"
-                >
-                  Switch_Mode
-                </motion.span>
-                
-                {/* Staggered cascading arrows */}
-                <div className="flex flex-col -space-y-3 mt-1">
-                  {[0, 1, 2].map((i) => (
-                    <motion.div
-                      key={i}
-                      animate={{ 
-                        opacity: [0.2, 1, 0.2], 
-                        y: [0, 4, 0] 
-                      }}
-                      transition={{ 
-                        repeat: Infinity, 
-                        duration: 1.5, 
-                        delay: i * 0.2, // Staggers the animation to create a downward flow
-                        ease: "easeInOut" 
-                      }}
-                    >
-                      <ChevronDown className="w-3.5 h-3.5 text-accent/50 dark:text-accent/80" />
-                    </motion.div>
-                  ))}
-                </div>
+              <div className="inline-flex items-center justify-center shrink-0 w-max min-w-[220px] sm:min-w-[260px] min-h-[44px] whitespace-nowrap gap-2 px-4 py-2 rounded-full border border-accent/30 font-mono text-xs md:text-sm shadow-[0_0_10px_rgba(255,128,171,0.1)] bg-background text-accent overflow-hidden">
+                <Activity className="w-4 h-4 shrink-0 animate-pulse" />
+                <span className="whitespace-nowrap tracking-tight">SYS.INIT // JALISA_MALIK</span>
               </div>
-
-              <button
-                onClick={handleSystemReboot}
-                className={`inline-flex items-center justify-center shrink-0 w-max min-w-[220px] sm:min-w-[260px] min-h-[44px] whitespace-nowrap gap-2 px-4 py-2 rounded-full border border-accent/30 font-mono text-xs md:text-sm shadow-[0_0_10px_rgba(255,128,171,0.1)] transition-colors cursor-pointer overflow-hidden ${
-                  isGlitching 
-                    ? "bg-red-500/20 text-red-500 border-red-500" 
-                    : "bg-background text-accent hover:bg-accent/10"
-                }`}
-              >
-                {isGlitching ? (
-                  <div className="flex items-center justify-center gap-2 w-full">
-                    <AlertTriangle className="w-4 h-4 shrink-0 animate-ping" />
-                    <span className="whitespace-nowrap tracking-tight">SYSTEM_GLITCH()</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-center gap-2 w-full">
-                    <Activity className="w-4 h-4 shrink-0 animate-pulse" />
-                    <span className="whitespace-nowrap tracking-tight">SYS.INIT // JALISA_MALIK</span>
-                  </div>
-                )}
-              </button>
             </motion.div>
 
             <motion.h1
@@ -391,7 +308,7 @@ export default function Hero() {
           </motion.a>
         </motion.div>
 
-      </motion.section>
+      </section>
     </>
   );
 }

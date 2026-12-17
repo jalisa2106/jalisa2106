@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState("");
@@ -56,7 +57,7 @@ const Navbar = () => {
       transition={{ duration: 0.8, ease: "easeOut", delay: 3.5 }} // Delays navbar appearance until preloader finishes
       className="fixed top-3 sm:top-6 inset-x-0 z-50 flex flex-col items-center px-3 sm:px-6 pointer-events-none"
     >
-      <div className="pointer-events-auto flex items-center justify-between w-full max-w-4xl px-4 sm:px-6 py-2 sm:py-3 bg-card/70 lg:bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 rounded-full shadow-[0_8px_30px_rgb(255,179,198,0.3)] dark:shadow-[0_8px_30px_rgba(255,128,171,0.1)]">
+      <div className="pointer-events-auto flex items-center justify-between w-full max-w-5xl px-4 sm:px-6 py-2 sm:py-3 bg-card/70 lg:bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 rounded-full shadow-[0_8px_30px_rgb(255,179,198,0.3)] dark:shadow-[0_8px_30px_rgba(255,128,171,0.1)]">
         {/* Logo */}
         <a
           href="#"
@@ -85,14 +86,14 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Social Icons + Mobile Menu Toggle */}
-        <div className="flex items-center gap-1 sm:gap-2 lg:gap-4">
+        {/* Social Icons + Theme Toggle + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1 sm:gap-2 lg:gap-3.5">
           <a
             href="https://github.com/jalisa2106"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
+            className="min-w-[36px] sm:min-w-[44px] min-h-[40px] sm:min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
           >
             <Github size={18} />
           </a>
@@ -101,24 +102,28 @@ const Navbar = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
+            className="min-w-[36px] sm:min-w-[44px] min-h-[40px] sm:min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
           >
             <Linkedin size={18} />
           </a>
           <a
             href="mailto:jalisamalik21@email.com"
             aria-label="Email"
-            className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
+            className="min-w-[36px] sm:min-w-[44px] min-h-[40px] sm:min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center text-foreground/70 hover:text-accent dark:hover:drop-shadow-[0_0_5px_rgba(255,128,171,0.5)] transition-colors"
           >
             <Mail size={18} />
           </a>
+
+          <div className="pl-1 sm:pl-1.5">
+            <ThemeToggle />
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-foreground/80 hover:text-accent hover:bg-[#fff0f3] dark:hover:bg-accent/15 transition-colors"
+            className="lg:hidden min-w-[40px] sm:min-w-[44px] min-h-[40px] sm:min-h-[44px] flex items-center justify-center rounded-full text-foreground/80 hover:text-accent hover:bg-[#fff0f3] dark:hover:bg-accent/15 transition-colors"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
