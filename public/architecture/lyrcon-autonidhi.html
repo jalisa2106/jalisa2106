@@ -125,20 +125,20 @@ footer{padding:50px 0 60px;text-align:center;color:var(--slate);font-size:13px;}
 
 <div class="top"><div class="wrap">
   <div class="brand">Auto<span>Nidhi</span><small>Lyrcon Solutions · Internship Case Study</small></div>
-  <nav><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#rbac">RBAC</a><a href="#pipeline">Pipeline</a><a href="#softdelete">Safety</a><a href="#stack">Stack</a></nav>
+  <nav><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#rbac">RBAC</a><a href="#pipeline">Workflows</a><a href="#softdelete">Safety</a><a href="#stack">Stack</a></nav>
 </div></div>
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Software Developer Intern · May – Jun 2026</div>
   <h1>Building AutoNidhi: a role-secured auto finance platform</h1>
-  <p class="lead">During my internship at Lyrcon Solutions I engineered full-stack features for AutoNidhi — an auto finance and insurance management platform — from role-based access control to a multi-stage approval pipeline and real-time notifications.</p>
+  <p class="lead">During my internship at Lyrcon Solutions I engineered full-stack features for AutoNidhi — an auto finance and insurance management platform — from role-based access control to an admin review workflow and in-app notifications.</p>
   <div class="meta">
     <div><small>Company</small><b>Lyrcon Solutions</b></div>
     <div><small>Role</small><b>Software Developer Intern</b></div>
     <div><small>Duration</small><b>May – Jun 2026</b></div>
     <div><small>Project</small><b>AutoNidhi</b></div>
   </div>
-  <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript (Vite)</span><span class="tag">Neon PostgreSQL</span><span class="tag">JWT</span></div>
+  <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript (Vite)</span><span class="tag">Neon PostgreSQL</span><span class="tag">JWT</span><span class="tag">SQLAlchemy</span><span class="tag">scikit-learn</span></div>
 </div></header>
 
 <!-- 01 -->
@@ -146,91 +146,60 @@ footer{padding:50px 0 60px;text-align:center;color:var(--slate);font-size:13px;}
   <div class="sh"><div class="num">01 / WHAT I BUILT</div><h2>Four responsibilities, end to end</h2>
   <p>Each feature was delivered across the stack — database, API, and interface — so it could be used by real people in real roles.</p></div>
   <div class="grid g4">
-    <div class="card"><div class="ico">🔐</div><h3>Role-based access</h3><p>RBAC across three separate portals — Admin, Accountant and Customer — enforced on the API, not just hidden in the UI.</p></div>
-    <div class="card"><div class="ico">🧭</div><h3>Pipeline workflow</h3><p>A multi-stage pipeline where records move only through permitted, validated state transitions.</p></div>
-    <div class="card"><div class="ico">🗃️</div><h3>Soft-delete safety</h3><p>Deletions are reversible by design, protecting financial records from accidental data loss.</p></div>
-    <div class="card"><div class="ico">🔔</div><h3>Real-time notifications</h3><p>Users are alerted as their records change stage, without refreshing or polling by hand.</p></div>
+    <div class="card"><div class="ico">🔐</div><h3>Role-based access</h3><p>Four roles — Admin, Data Entry, Accountant and Customer — each with its own workspace, backed by FastAPI role guards.</p></div>
+    <div class="card"><div class="ico">🧭</div><h3>Review workflow</h3><p>Staff raise update or delete requests; an Admin moves them through a review desk to a final decision.</p></div>
+    <div class="card"><div class="ico">🗃️</div><h3>Soft-delete safety</h3><p>Many records are flagged as deleted instead of removed, so the data stays in the database.</p></div>
+    <div class="card"><div class="ico">🔔</div><h3>In-app notifications</h3><p>Targeted alerts for request and record updates, refreshed automatically every 60 seconds.</p></div>
   </div>
 </div></section>
 
 <!-- 02 -->
 <section id="architecture"><div class="wrap">
-  <div class="sh"><div class="num">02 / ARCHITECTURE</div><h2>One API, three portals, one source of truth</h2>
-  <p>A Vite + React (TypeScript) front end serves each role its own portal. Every request carries a JWT that the FastAPI backend verifies and checks against the caller’s role before touching Neon PostgreSQL.</p></div>
+  <div class="sh"><div class="num">02 / ARCHITECTURE</div><h2>One API, four role workspaces, one database</h2>
+  <p>A React single-page app routes each role to its own workspace. Axios attaches the JWT, FastAPI dependencies load the user and check the role, and SQLAlchemy reads and writes PostgreSQL.</p></div>
   <div class="card diagram">
-  <svg viewBox="0 0 960 400" role="img" aria-label="AutoNidhi architecture">
-    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B1F3A"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F5FE0"/></marker></defs>
-    <rect class="bx a" x="14" y="24" width="228" height="352" rx="16"/>
-    <text class="t1" x="30" y="52">React + TypeScript (Vite)</text><text class="t2" x="30" y="69">Single-page app</text>
-    <rect class="bx" x="30" y="90" width="196" height="84" rx="12"/><text class="t1" x="44" y="116">Admin portal</text><text class="t2" x="44" y="134">oversight · configuration</text><text class="t2" x="44" y="150">approvals</text>
-    <rect class="bx" x="30" y="188" width="196" height="84" rx="12"/><text class="t1" x="44" y="214">Accountant portal</text><text class="t2" x="44" y="232">verification · payments</text><text class="t2" x="44" y="248">pipeline processing</text>
-    <rect class="bx" x="30" y="286" width="196" height="76" rx="12"/><text class="t1" x="44" y="312">Customer portal</text><text class="t2" x="44" y="330">apply · track status</text><text class="t2" x="44" y="346">notifications</text>
-
-    <rect class="bx n" x="332" y="24" width="300" height="352" rx="16"/>
-    <text class="tw" x="350" y="52">FastAPI backend</text><text class="tw2" x="350" y="69">Python · REST API</text>
-    <rect class="bx" x="352" y="90" width="260" height="56" rx="12"/><text class="t1" x="366" y="114">JWT authentication</text><text class="t2" x="366" y="132">issue · verify · expire tokens</text>
-    <rect class="bx" x="352" y="158" width="260" height="56" rx="12"/><text class="t1" x="366" y="182">RBAC guard</text><text class="t2" x="366" y="200">role checked on every route</text>
-    <rect class="bx" x="352" y="226" width="260" height="56" rx="12"/><text class="t1" x="366" y="250">Pipeline service</text><text class="t2" x="366" y="268">validated state transitions</text>
-    <rect class="bx" x="352" y="294" width="124" height="66" rx="12"/><text class="t1" x="364" y="318">Soft-delete</text><text class="t2" x="364" y="336">reversible</text><text class="t2" x="364" y="350">removal</text>
-    <rect class="bx" x="488" y="294" width="124" height="66" rx="12"/><text class="t1" x="500" y="318">Notifier</text><text class="t2" x="500" y="336">real-time</text><text class="t2" x="500" y="350">alerts</text>
-
-    <rect class="bx g" x="722" y="120" width="224" height="130" rx="16"/>
-    <text class="t1" x="740" y="152">Neon PostgreSQL</text><text class="t2" x="740" y="170">Serverless Postgres</text>
-    <text class="t2" x="740" y="196">users &amp; roles · records</text><text class="t2" x="740" y="212">pipeline stages · audit trail</text>
-    <rect class="bx w" x="722" y="286" width="224" height="74" rx="16"/><text class="t1" x="740" y="316">Live client channel</text><text class="t2" x="740" y="334">pushes stage-change alerts</text>
-
-    <path class="ed" d="M242 132 H332" marker-end="url(#a)"/><text class="t2" x="252" y="123">HTTPS + JWT</text>
-    <path class="ed" d="M632 185 H722" marker-end="url(#a)"/><text class="t2" x="640" y="176">queries</text>
-    <path class="ed b" d="M612 327 H722" marker-end="url(#ab)"/>
-    <path class="ed b" d="M834 360 V378 H140 V362" marker-end="url(#ab)"/><text class="t2" x="380" y="392" fill="#1F5FE0">real-time notifications to the browser</text>
-  </svg>
-  <p class="note">Permission checks live in the backend so a customer cannot reach admin behaviour by editing the front end.</p>
+  <svg viewBox="0 0 960 400" role="img" aria-label="AutoNidhi architecture"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B1F3A"/></marker></defs><rect class="bx " x="14" y="30" width="210" height="66" rx="12"/><text class="t1" x="28" y="54">Admin</text><text class="t2" x="28" y="73">/dashboard</text><rect class="bx " x="14" y="118" width="210" height="66" rx="12"/><text class="t1" x="28" y="142">Data Entry</text><text class="t2" x="28" y="161">/staff/*</text><rect class="bx " x="14" y="206" width="210" height="66" rx="12"/><text class="t1" x="28" y="230">Accountant</text><text class="t2" x="28" y="249">/accountant/*</text><rect class="bx " x="14" y="294" width="210" height="66" rx="12"/><text class="t1" x="28" y="318">Customer</text><text class="t2" x="28" y="337">/portal/*</text><rect class="bx n" x="316" y="30" width="310" height="66" rx="12"/><text class="tw" x="330" y="54">FastAPI · REST</text><text class="tw2" x="330" y="73">158 endpoints across role modules</text><rect class="bx " x="316" y="118" width="310" height="66" rx="12"/><text class="t1" x="330" y="142">JWT (HS256) + bcrypt</text><text class="t2" x="330" y="161">60-minute tokens</text><rect class="bx " x="316" y="206" width="310" height="66" rx="12"/><text class="t1" x="330" y="230">Role guards</text><text class="t2" x="330" y="249">admin · staff · customer</text><rect class="bx " x="316" y="294" width="310" height="66" rx="12"/><text class="t1" x="330" y="318">Domain routes</text><text class="t2" x="330" y="337">files · loans · payments · masters</text><rect class="bx g" x="716" y="118" width="230" height="66" rx="12"/><text class="t1" x="730" y="142">PostgreSQL (Neon)</text><text class="t2" x="730" y="161">SQLAlchemy · SQL migrations</text><rect class="bx w" x="716" y="206" width="230" height="66" rx="12"/><text class="t1" x="730" y="230">ML risk scoring</text><text class="t2" x="730" y="249">Random Forest, loaded in API</text><rect class="bx " x="716" y="294" width="230" height="66" rx="12"/><text class="t1" x="730" y="318">Email (SMTP)</text><text class="t2" x="730" y="337">password reset and account mail</text><path class="ed" d="M224 195 H316" marker-end="url(#a)"/><text class="t2" x="232" y="186">HTTPS + JWT</text><path class="ed" d="M626 327 H670 V151 H716" marker-end="url(#a)"/><path class="ed" d="M626 339 H690 V239 H716" marker-end="url(#a)"/><path class="ed" d="M626 350 H716" marker-end="url(#a)"/></svg>
+  <p class="note">Frontend: Vite build (Vercel config). API: hosted on Render.</p>
   </div>
 </div></section>
 
 <!-- 03 -->
 <section id="rbac"><div class="wrap">
-  <div class="sh"><div class="num">03 / ACCESS CONTROL</div><h2>Three roles, three portals, one permission model</h2>
-  <p>Pick a role to highlight what it can do. The same model drives the pipeline demo below.</p></div>
-  <div class="chips" id="roleChips"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div>
+  <div class="sh"><div class="num">03 / ACCESS CONTROL</div><h2>Four roles, three guard levels</h2>
+  <p>Pick a role to highlight what it can do. The API guards are admin-only, staff (Admin, Data Entry, Accountant) and customer-only. The same role choice drives the demos below.</p></div>
+  <div class="chips" id="roleChips"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Data Entry">Data Entry</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div>
   <div class="grid g2" style="margin-bottom:16px;">
     <div class="card"><div class="kicker">Portal</div><h3 id="roleTitle"></h3><p id="roleDesc"></p></div>
     <div class="card"><div class="kicker">Route guard</div><h3>What the API answers</h3>
       <div class="log" style="height:auto;margin-top:8px;" id="guardLog"></div></div>
   </div>
-  <div class="tscroll"><table class="m" id="matrix"><thead><tr><th>Capability</th><th class="c" data-col="Admin">Admin</th><th class="c" data-col="Accountant">Accountant</th><th class="c" data-col="Customer">Customer</th></tr></thead><tbody></tbody></table></div>
-  <p class="note">Representative permission model summarising the RBAC design across the three portals.</p>
+  <div class="tscroll"><table class="m" id="matrix"><thead><tr><th>Capability</th><th class="c" data-col="Admin">Admin</th><th class="c" data-col="Data Entry">Data Entry</th><th class="c" data-col="Accountant">Accountant</th><th class="c" data-col="Customer">Customer</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Summarised from the backend guard dependencies. Data Entry and Accountant share the API staff guard; their screens differ.</p>
 </div></section>
 
 <!-- 04 -->
 <section id="pipeline"><div class="wrap">
-  <div class="sh"><div class="num">04 / PIPELINE WORKFLOW</div><h2>Move a record through the pipeline</h2>
-  <p>Every move is a request the server validates: the caller’s role must be allowed to perform that transition, and stages cannot be skipped. Try acting as different roles — and try to break the rules.</p></div>
-  <div class="rolebar"><b>Acting as:</b>
-    <div class="chips" id="pipeChips" style="margin:0;"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div>
-  </div>
+  <div class="sh"><div class="num">04 / WORKFLOWS</div><h2>Admin review desk</h2>
+  <p>Data Entry or Accountant staff submit an update or delete request. Only an Admin can move it, and completed or rejected requests are locked.</p></div>
+  <div class="rolebar"><b>Acting as:</b><div class="chips" id="pipeChips" style="margin:0;"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Data Entry">Data Entry</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div></div>
   <div class="card">
     <div class="flow" id="flow"></div>
-    <div class="acts">
-      <button class="btn" id="advBtn">Advance stage →</button>
-      <button class="btn o" id="skipBtn">Try to skip a stage</button>
-      <button class="btn d" id="rejBtn">Reject application</button>
-      <button class="btn o" id="resetBtn">↺ Reset</button>
-    </div>
+    <div class="acts"><button class="btn" id="advBtn">Advance →</button><button class="btn d" id="rejBtn">Reject</button><button class="btn o" id="resetBtn">↺ Reset</button></div>
     <div class="two">
       <div><div class="kicker">Server responses</div><div class="log" id="pipeLog"></div></div>
-      <div><div class="kicker"><span class="bell">🔔 Notifications <em id="bellN">0</em></span></div><div class="feed" id="feed"><div class="empty">No notifications yet — advance the record.</div></div></div>
+      <div><div class="kicker"><span class="bell">🔔 Notifications <em id="bellN">0</em></span></div><div class="feed" id="feed"><div class="empty">No notifications yet.</div></div></div>
     </div>
-    <p class="note">Simulated in your browser with sample data; it mirrors the rules, not a live connection.</p>
+    <p class="note">Simulated with sample data. The demo steps in order; the API lets an Admin set a decision on any unfinalised request.</p>
   </div>
+  <div class="card" style="margin-top:16px"><div class="kicker">Loan file lifecycle</div><h3>draft → login → under_process → sanctioned → disbursed → completed</h3><p>A file can also be cancelled. Status is a PostgreSQL enum, updated by staff.</p></div>
 </div></section>
 
 <!-- 05 -->
 <section id="softdelete"><div class="wrap">
   <div class="sh"><div class="num">05 / DATA SAFETY</div><h2>Deleting without destroying</h2>
-  <p>Financial records are too important for a one-click, unrecoverable delete. Removal flags a record and hides it from normal views; an authorised role can bring it back.</p></div>
+  <p>Financial records are too important for a one-click, unrecoverable delete. Removal flags a record and hides it from normal views; the row stays in the database. The Restore button below illustrates recovery at the database level, not an app feature.</p></div>
   <div class="rolebar"><b>Acting as:</b>
-    <div class="chips" id="sdChips" style="margin:0;"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div>
+    <div class="chips" id="sdChips" style="margin:0;"><button class="chip on" data-r="Admin">Admin</button><button class="chip" data-r="Data Entry">Data Entry</button><button class="chip" data-r="Accountant">Accountant</button><button class="chip" data-r="Customer">Customer</button></div>
     <span class="note" style="margin:0;" id="sdHint"></span>
   </div>
   <div class="grid g2">
@@ -243,9 +212,9 @@ footer{padding:50px 0 60px;text-align:center;color:var(--slate);font-size:13px;}
 <section id="stack"><div class="wrap">
   <div class="sh"><div class="num">06 / TECH STACK</div><h2>Tools used</h2></div>
   <div class="grid g3">
-    <div class="card"><div class="kicker">Backend</div><div class="si"><b>FastAPI</b><span>REST API · validation</span></div><div class="si"><b>JWT</b><span>stateless authentication</span></div><div class="si"><b>Python</b><span>services &amp; business rules</span></div></div>
-    <div class="card"><div class="kicker">Frontend</div><div class="si"><b>React</b><span>component UI</span></div><div class="si"><b>TypeScript</b><span>typed contracts</span></div><div class="si"><b>Vite</b><span>build &amp; dev server</span></div></div>
-    <div class="card"><div class="kicker">Data</div><div class="si"><b>Neon PostgreSQL</b><span>serverless relational store</span></div><div class="si"><b>RBAC</b><span>Admin · Accountant · Customer</span></div></div>
+    <div class="card"><div class="kicker">Backend</div><div class="si"><b>FastAPI</b><span>REST API · validation</span></div><div class="si"><b>JWT</b><span>stateless authentication</span></div><div class="si"><b>Python</b><span>services &amp; business rules</span></div><div class="si"><b>SQLAlchemy + Pydantic</b><span>data access · validation</span></div><div class="si"><b>bcrypt</b><span>password hashing</span></div><div class="si"><b>scikit-learn</b><span>Random Forest risk scoring</span></div></div>
+    <div class="card"><div class="kicker">Frontend</div><div class="si"><b>React 19 + Router</b><span>role-based routing</span></div><div class="si"><b>TypeScript</b><span>typed contracts</span></div><div class="si"><b>Vite</b><span>build &amp; dev server</span></div><div class="si"><b>Ant Design · Recharts</b><span>UI · charts</span></div><div class="si"><b>Axios · jsPDF · SheetJS</b><span>API calls · exports</span></div></div>
+    <div class="card"><div class="kicker">Data</div><div class="si"><b>Neon PostgreSQL</b><span>serverless relational store</span></div><div class="si"><b>RBAC</b><span>Admin · Data Entry · Accountant · Customer</span></div></div>
   </div>
 </div></section>
 
@@ -255,31 +224,32 @@ footer{padding:50px 0 60px;text-align:center;color:var(--slate);font-size:13px;}
 <script>
 /* ===== shared permission model ===== */
 const ROLES={
- Admin:{portal:'Admin portal',desc:'Full oversight: configure the platform, approve financing decisions, manage users, and restore removed records.'},
- Accountant:{portal:'Accountant portal',desc:'Day-to-day processing: verify documents, record payments, and move applications through operational stages.'},
- Customer:{portal:'Customer portal',desc:'Self-service: submit applications, follow their progress and receive notifications — with access limited to their own data.'}
+ 'Admin':{portal:'Admin workspace',desc:'Masters, users, company and bank settings, advances, analytics, deletions and the review desk.'},
+ 'Data Entry':{portal:'Data Entry workspace',desc:'Customers, files, payments, commissions, service requests and modification requests.'},
+ 'Accountant':{portal:'Accountant workspace',desc:'Files, payments, commissions, RTO, insurance, expenses, advances and modification requests.'},
+ 'Customer':{portal:'Customer portal',desc:'Own files, documents, payments, insurance, loans, RTO status, profile and settings.'}
 };
+const NAMES=Object.keys(ROLES);
 const CAPS=[
- ['Manage users & roles',1,0,0],
- ['Configure platform settings',1,0,0],
- ['Verify documents & advance processing stages',1,1,0],
- ['Give final credit approval',1,0,0],
- ['Record disbursements & payments',1,1,0],
- ['Soft-delete records',1,1,0],
- ['Restore soft-deleted records',1,0,0],
- ['Submit an application',0,0,1],
- ['View own application status & notifications',1,1,1]
+ ['Manage users & settings',1,0,0,0],
+ ['Manage master data (create, edit, delete)',1,0,0,0],
+ ['Create advances & view analytics',1,0,0,0],
+ ['Decide modification requests',1,0,0,0],
+ ['Update loan files & verify documents',1,1,1,0],
+ ['Work with loans, payments out & expenses',1,1,1,0],
+ ['Submit modification requests',1,1,1,0],
+ ['Use the customer self-service portal',0,0,0,1]
 ];
 let curRole='Admin';
 function renderRole(){
   document.getElementById('roleTitle').textContent=ROLES[curRole].portal;
   document.getElementById('roleDesc').textContent=ROLES[curRole].desc;
   const tb=document.querySelector('#matrix tbody');
-  tb.innerHTML=CAPS.map(c=>'<tr><td>'+c[0]+'</td>'+['Admin','Accountant','Customer'].map((r,i)=>'<td class="c'+(r===curRole?' hl':'')+'">'+(c[i+1]?'<span class="y">✓</span>':'<span class="n">—</span>')+'</td>').join('')+'</tr>').join('');
+  tb.innerHTML=CAPS.map(c=>'<tr><td>'+c[0]+'</td>'+NAMES.map((r,i)=>'<td class="c'+(r===curRole?' hl':'')+'">'+(c[i+1]?'<span class="y">✓</span>':'<span class="n">—</span>')+'</td>').join('')+'</tr>').join('');
   document.querySelectorAll('#matrix th[data-col]').forEach(th=>th.classList.toggle('hl',th.dataset.col===curRole));
-  const idx={Admin:1,Accountant:2,Customer:3}[curRole];
-  const probe=[['GET /api/records/own',CAPS[8]],['POST /api/applications',CAPS[7]],['PATCH /api/pipeline/{id}/advance',CAPS[2]],['POST /api/pipeline/{id}/approve',CAPS[3]],['POST /api/admin/users',CAPS[0]]];
-  document.getElementById('guardLog').innerHTML=probe.map(p=>p[1][idx]?'<div><span class="ok">200</span> '+p[0]+'</div>':'<div><span class="er">403</span> '+p[0]+'</div>').join('');
+  const idx=NAMES.indexOf(curRole)+1;
+  const probe=[['GET /api/v1/customer/…',CAPS[7]],['staff: update a loan file',CAPS[4]],['staff: submit modification',CAPS[6]],['admin: evaluate modification',CAPS[3]],['admin: create user',CAPS[0]]];
+  document.getElementById('guardLog').innerHTML=probe.map(p=>'<div><span class="'+(p[1][idx]?'ok">200':'er">403')+'</span> '+p[0]+'</div>').join('');
 }
 document.querySelectorAll('#roleChips .chip').forEach(b=>b.addEventListener('click',()=>{
   curRole=b.dataset.r; document.querySelectorAll('#roleChips .chip').forEach(x=>x.classList.toggle('on',x===b));
@@ -289,55 +259,25 @@ function syncChips(){ ['pipeChips','sdChips'].forEach(id=>document.querySelector
 ['pipeChips','sdChips'].forEach(id=>document.querySelectorAll('#'+id+' .chip').forEach(b=>b.addEventListener('click',()=>{curRole=b.dataset.r;syncChips();renderRole();})));
 renderRole();
 
-/* ===== pipeline ===== */
-const STAGES=[
- {id:'submitted',label:'Submitted',by:null},
- {id:'docs',label:'Document Verification',by:'Accountant'},
- {id:'credit',label:'Credit Review',by:'Accountant'},
- {id:'approved',label:'Approved',by:'Admin'},
- {id:'disbursed',label:'Disbursed',by:'Accountant'},
- {id:'closed',label:'Closed',by:'Accountant'}
-];
+/* ===== review desk ===== */
+const STAGES=['Pending','Verification','In progress','Completed'];
 let cur=0, rejected=false, unread=0;
-const pl=document.getElementById('pipeLog'), feed=document.getElementById('feed');
-function stamp(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-function log(code,msg){ const cls=code<300?'ok':(code===403||code===409?'er':'wr'); pl.insertAdjacentHTML('afterbegin','<div><span class="tm">'+stamp()+'</span> <span class="'+cls+'">'+code+'</span> '+msg+'</div>'); }
-function notify(icon,title,sub){
-  if(feed.querySelector('.empty')) feed.innerHTML='';
-  feed.insertAdjacentHTML('afterbegin','<div class="nt"><i>'+icon+'</i><div><b>'+title+'</b><small>'+sub+' · '+stamp()+'</small></div></div>');
-  unread++; document.getElementById('bellN').textContent=unread;
-}
+const $=id=>document.getElementById(id), pl=$('pipeLog'), feed=$('feed');
+function log(code,msg){pl.insertAdjacentHTML('afterbegin','<div><span class="'+(code<300?'ok':'er')+'">'+code+'</span> '+msg+'</div>');}
+function notify(t){if(feed.querySelector('.empty'))feed.innerHTML='';feed.insertAdjacentHTML('afterbegin','<div class="nt"><i>📨</i><div><b>'+t+'</b><small>Sent to the staff submitter</small></div></div>');$('bellN').textContent=++unread;}
 function renderFlow(){
-  document.getElementById('flow').innerHTML=STAGES.map((s,i)=>{
-    let c=''; if(rejected&&i===cur) c='rej'; else if(i<cur) c='done'; else if(i===cur) c='cur';
-    return '<div class="stage '+c+'"><div class="dot">'+(rejected&&i===cur?'✕':(i<cur?'✓':(i+1)))+'</div><span>'+s.label+'</span><small>'+(i===0?'entry':'needs '+s.by)+'</small></div>';
-  }).join('');
+  $('flow').innerHTML=STAGES.map((l,i)=>'<div class="stage '+(rejected&&i===cur?'rej':i<cur?'done':i===cur?'cur':'')+'"><div class="dot">'+(rejected&&i===cur?'✕':i<cur?'✓':i+1)+'</div><span>'+l+'</span><small>'+(i?'Admin':'staff submit')+'</small></div>').join('');
   refreshPipeBtns();
 }
-function refreshPipeBtns(){
-  const end=rejected||cur===STAGES.length-1;
-  ['advBtn','skipBtn','rejBtn'].forEach(id=>{const b=document.getElementById(id); if(b) b.disabled=end;});
-  const a=document.getElementById('advBtn'); if(a&&!end) a.textContent='Advance to '+STAGES[cur+1].label+' →';
+function refreshPipeBtns(){const end=rejected||cur===STAGES.length-1;['advBtn','rejBtn'].forEach(id=>$(id).disabled=end);if(!end)$('advBtn').textContent='Move to '+STAGES[cur+1]+' →';}
+function decide(reject){
+  if(curRole!=='Admin'){log(403,'Admin access required (you are '+curRole+')');return;}
+  if(reject)rejected=true;else cur++;
+  const to=rejected?'Rejected':STAGES[cur];log(200,'evaluate → <b>'+to+'</b>');notify('Request is now '+to);renderFlow();
 }
-document.getElementById('advBtn').addEventListener('click',()=>{
-  const next=STAGES[cur+1];
-  if(curRole!==next.by){ log(403,'Forbidden — moving to “'+next.label+'” requires <b>'+next.by+'</b> (you are '+curRole+')'); return; }
-  cur++; log(200,'PATCH /pipeline/AN-1042 → <b>'+next.label+'</b> by '+curRole);
-  notify('📨','Application moved to '+next.label,'Customer notified');
-  if(next.id==='approved') notify('✅','Financing approved','Accountant queue updated');
-  renderFlow();
-});
-document.getElementById('skipBtn').addEventListener('click',()=>{
-  const tgt=STAGES[Math.min(cur+2,STAGES.length-1)];
-  log(409,'Conflict — cannot jump from “'+STAGES[cur].label+'” to “'+tgt.label+'”; stages must be completed in order');
-});
-document.getElementById('rejBtn').addEventListener('click',()=>{
-  if(curRole!=='Admin'){ log(403,'Forbidden — rejecting an application requires <b>Admin</b> (you are '+curRole+')'); return; }
-  rejected=true; log(200,'PATCH /pipeline/AN-1042 → <b>Rejected</b> by Admin'); notify('⛔','Application rejected','Customer notified'); renderFlow();
-});
-document.getElementById('resetBtn').addEventListener('click',()=>{ cur=0; rejected=false; unread=0; document.getElementById('bellN').textContent=0; pl.innerHTML=''; feed.innerHTML='<div class="empty">No notifications yet — advance the record.</div>'; renderFlow(); });
+$('advBtn').onclick=()=>decide(false);$('rejBtn').onclick=()=>decide(true);
+$('resetBtn').onclick=()=>{cur=0;rejected=false;unread=0;$('bellN').textContent=0;pl.innerHTML='';feed.innerHTML='<div class="empty">No notifications yet.</div>';renderFlow();};
 renderFlow();
-log(200,'GET /pipeline/AN-1042 → Submitted');
 
 /* ===== soft delete ===== */
 let recs=[
@@ -346,8 +286,8 @@ let recs=[
  {id:'PO-311',name:'Insurance policy #PO-311',sub:'Sample record',del:false}
 ];
 function renderSD(){
-  const canDel=curRole!=='Customer', canRes=curRole==='Admin';
-  document.getElementById('sdHint').textContent=curRole==='Customer'?'Customers cannot delete or restore records.':(canRes?'Admins can delete and restore.':'Accountants can delete, but only Admins can restore.');
+  const canDel=curRole==='Admin', canRes=curRole==='Admin';
+  document.getElementById('sdHint').textContent=canDel?'Admins can delete. Restore here means clearing the flag in the database.':'Deleting is Admin-only; staff raise a modification request.';
   const act=recs.filter(r=>!r.del), tr=recs.filter(r=>r.del);
   document.getElementById('activeList').innerHTML=act.length?act.map(r=>'<div class="rec"><div>'+r.name+'<small>'+r.sub+'</small></div><button class="btn d" data-del="'+r.id+'" '+(canDel?'':'disabled')+'>Delete</button></div>').join(''):'<div class="empty">No active records.</div>';
   document.getElementById('trashList').innerHTML=tr.length?tr.map(r=>'<div class="rec"><div>'+r.name+'<small><span class="pill warn">flagged deleted</span> still stored — recoverable</small></div><button class="btn o" data-res="'+r.id+'" '+(canRes?'':'disabled')+'>Restore</button></div>').join(''):'<div class="empty">Trash is empty.</div>';
