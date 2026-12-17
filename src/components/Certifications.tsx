@@ -72,7 +72,8 @@ function HoloCard({ cert, idx }: { cert: any, idx: number }) {
       viewport={{ once: true }}
       transition={{ delay: idx * 0.1, duration: 0.5 }}
       style={{ perspective: 1000 }}
-      className="h-[320px] w-full cursor-pointer group"
+      className="h-[300px] sm:h-[320px] w-full cursor-pointer group"
+      onClick={() => setIsHovered((prev) => !prev)}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -92,9 +93,9 @@ function HoloCard({ cert, idx }: { cert: any, idx: number }) {
           transition={{ duration: 0.2 }}
         />
 
-        <div className="p-8 h-full flex flex-col justify-between relative z-10" style={{ transform: "translateZ(30px)" }}>
+        <div className="p-6 sm:p-8 h-full flex flex-col justify-between relative z-10" style={{ transform: "translateZ(30px)" }}>
           
-          <div className={`transition-opacity duration-300 absolute inset-8 flex flex-col ${isHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+          <div className={`transition-opacity duration-300 absolute inset-6 sm:inset-8 flex flex-col ${isHovered ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
             <div>
               <div className="w-14 h-14 rounded-2xl bg-[#fff0f3] flex items-center justify-center mb-6 shadow-inner border border-[#ffb3c6]/50">
                 <cert.icon className="w-7 h-7 text-accent" />
@@ -112,7 +113,7 @@ function HoloCard({ cert, idx }: { cert: any, idx: number }) {
             </div>
           </div>
 
-          <div className={`transition-opacity duration-300 absolute inset-8 flex flex-col ${isHovered ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <div className={`transition-opacity duration-300 absolute inset-6 sm:inset-8 flex flex-col ${isHovered ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             <h4 className="text-sm font-bold text-accent uppercase tracking-wider mb-4 flex items-center gap-2">
               <Award className="w-4 h-4" /> Credentials
             </h4>
@@ -134,7 +135,7 @@ function HoloCard({ cert, idx }: { cert: any, idx: number }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-20 relative z-10">
+    <section id="certifications" className="py-14 md:py-20 relative z-10 scroll-mt-24 sm:scroll-mt-32">
       <div className="mb-12 text-center md:text-left">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
           Knowledge <span className="text-accent">Pillars</span>

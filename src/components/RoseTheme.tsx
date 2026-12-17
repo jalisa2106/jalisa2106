@@ -111,8 +111,11 @@ export default function RoseTheme() {
         }, 150);
       };
 
-      drawVine(0, window.innerHeight * 0.8, -Math.PI / 4, 120, 5);
-      drawVine(window.innerWidth, window.innerHeight * 0.8, -Math.PI / 1.3, 120, 5);
+      const isNarrow = window.innerWidth < 768;
+      const initialLen = isNarrow ? 78 : 120;
+      const initialWidth = isNarrow ? 3.5 : 5;
+      drawVine(0, window.innerHeight * 0.8, -Math.PI / 4, initialLen, initialWidth);
+      drawVine(window.innerWidth, window.innerHeight * 0.8, -Math.PI / 1.3, initialLen, initialWidth);
     };
 
     initVines();
@@ -214,7 +217,7 @@ export default function RoseTheme() {
   return (
     <>
       <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
-        <canvas ref={bgCanvasRef} className={`absolute inset-0 ${isDark ? 'opacity-30' : 'opacity-60'}`} />
+        <canvas ref={bgCanvasRef} className={`absolute inset-0 transition-opacity duration-300 ${isDark ? 'opacity-15 md:opacity-30' : 'opacity-30 md:opacity-60'}`} />
       </div>
 
       <div className="fixed inset-0 pointer-events-none z-[9998] overflow-hidden">

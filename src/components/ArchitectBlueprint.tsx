@@ -51,7 +51,7 @@ export default function ArchitectBlueprint() {
   }, [inView]);
 
   return (
-    <section id="blueprint" className="py-20 relative z-10" ref={ref}>
+    <section id="blueprint" className="py-14 md:py-20 relative z-10 scroll-mt-24 sm:scroll-mt-32" ref={ref}>
       <div className="mb-12 text-center md:text-left">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
           The <span className="text-accent">Blueprint</span>
@@ -68,8 +68,8 @@ export default function ArchitectBlueprint() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          // Reduced height to 250px for a sleeker look
-          className="md:col-span-2 relative p-1 rounded-3xl bg-gradient-to-br from-[#ffb3c6]/40 to-transparent shadow-sm overflow-hidden h-[250px]"
+          // Matches sibling height while allowing expansion on narrow tablet columns
+          className="md:col-span-2 relative p-1 rounded-3xl bg-gradient-to-br from-[#ffb3c6]/40 to-transparent shadow-sm overflow-hidden min-h-[230px] md:min-h-[250px] h-full"
         >
           <div className="absolute inset-0 bg-card/60 backdrop-blur-md rounded-3xl" />
           <div className="relative h-full bg-[#1a0f11]/95 rounded-[1.35rem] p-6 font-mono text-sm shadow-[inset_0_0_20px_rgba(216,17,89,0.15)] flex flex-col">
@@ -105,8 +105,8 @@ export default function ArchitectBlueprint() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          // Height perfectly matches the terminal
-          className="h-[250px] p-6 md:p-8 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 shadow-sm flex flex-col justify-center relative overflow-hidden group"
+          // Expands cleanly on tablet (768px) without clipping icon or text
+          className="min-h-[220px] md:min-h-[250px] h-full p-6 lg:p-8 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 shadow-sm flex flex-col justify-center relative overflow-hidden group"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-colors duration-500" />
           
@@ -142,14 +142,14 @@ export default function ArchitectBlueprint() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto justify-center">
-            <a href="https://github.com/jalisa2106" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-full border border-[#ffb3c6]/40 text-foreground hover:bg-accent hover:text-white transition-all shadow-sm hover:shadow-[0_0_15px_rgba(216,17,89,0.3)]">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-center">
+            <a href="https://github.com/jalisa2106" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 bg-background rounded-full border border-[#ffb3c6]/40 text-foreground hover:bg-accent hover:text-white transition-all shadow-sm hover:shadow-[0_0_15px_rgba(216,17,89,0.3)]">
               <Github className="w-5 h-5" />
             </a>
-            <a href="https://www.linkedin.com/in/jalisa-malik/" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-full border border-[#ffb3c6]/40 text-foreground hover:bg-accent hover:text-white transition-all shadow-sm hover:shadow-[0_0_15px_rgba(216,17,89,0.3)]">
+            <a href="https://www.linkedin.com/in/jalisa-malik/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 bg-background rounded-full border border-[#ffb3c6]/40 text-foreground hover:bg-accent hover:text-white transition-all shadow-sm hover:shadow-[0_0_15px_rgba(216,17,89,0.3)]">
               <Linkedin className="w-5 h-5" />
             </a>
-            <a href="mailto:jalisamalik21.email@example.com" className="flex items-center gap-2 px-6 py-3 bg-accent text-white font-bold rounded-full shadow-[0_5px_15px_rgba(216,17,89,0.3)] hover:shadow-[0_5px_25px_rgba(216,17,89,0.5)] transition-all hover:-translate-y-0.5">
+            <a href="mailto:jalisamalik21.email@example.com" className="min-h-[44px] flex items-center gap-2 px-6 py-3 bg-accent text-white font-bold rounded-full shadow-[0_5px_15px_rgba(216,17,89,0.3)] hover:shadow-[0_5px_25px_rgba(216,17,89,0.5)] transition-all hover:-translate-y-0.5">
               <Send className="w-4 h-4" /> Let's Connect
             </a>
           </div>

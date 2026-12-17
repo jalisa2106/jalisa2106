@@ -5,13 +5,13 @@ import { Sparkles, GraduationCap, Code2, ShieldCheck, Brain } from "lucide-react
 
 export default function About() {
   return (
-    <section id="about" className="py-20 z-10 relative">
+    <section id="about" className="py-14 md:py-20 z-10 relative scroll-mt-24 sm:scroll-mt-32">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="p-8 md:p-12 rounded-[2.5rem] bg-card/60 backdrop-blur-md border border-[#ffb3c6]/30 dark:border-accent/20 shadow-[0_20px_40px_-10px_rgba(255,179,198,0.2)] dark:shadow-[0_20px_40px_-10px_rgba(255,128,171,0.05)]"
+        className="p-6 sm:p-8 md:p-12 rounded-3xl sm:rounded-[2.5rem] bg-card/60 backdrop-blur-md border border-[#ffb3c6]/30 dark:border-accent/20 shadow-[0_20px_40px_-10px_rgba(255,179,198,0.2)] dark:shadow-[0_20px_40px_-10px_rgba(255,128,171,0.05)]"
       >
         <div className="flex items-center gap-3 mb-6">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
@@ -19,9 +19,9 @@ export default function About() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Left Column: The Narrative */}
-          <div className="space-y-6 text-lg text-foreground/80 dark:text-foreground/70 leading-relaxed">
+          <div className="space-y-5 sm:space-y-6 text-base sm:text-lg text-foreground/80 dark:text-foreground/70 leading-relaxed">
             <p>
               I&apos;m a Computer Science student at Charusat University, currently in my
               third year. I like working on the full stack — the UI side and the backend

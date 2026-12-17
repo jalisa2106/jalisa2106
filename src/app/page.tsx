@@ -13,10 +13,10 @@ import { Heart } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-foreground transition-colors duration-500 selection:bg-accent/30 flex flex-col">
+    <main className="min-h-dvh w-full overflow-x-clip text-foreground transition-colors duration-500 selection:bg-accent/30 flex flex-col">
       <Navbar />
       
-      <div className="max-w-6xl mx-auto pt-20 px-6 relative z-10 flex-grow space-y-10">
+      <div className="max-w-6xl mx-auto w-full pt-20 sm:pt-24 px-4 sm:px-6 relative z-10 flex-grow space-y-6 sm:space-y-10">
         <Hero />
         <About />
         <Experience />

@@ -64,13 +64,13 @@ export default function Hero() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: "-100%" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[9999] bg-background/10 backdrop-blur-md flex flex-col items-center justify-center pointer-events-auto"
+            className="fixed inset-0 z-[9999] bg-background/10 backdrop-blur-md flex flex-col items-center justify-center pointer-events-auto px-4"
           >
             {/* Developer Identity Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="w-full max-w-md p-8 rounded-[2rem] bg-card/80 backdrop-blur-xl border border-accent/30 shadow-[0_20px_50px_-15px_rgba(216,17,89,0.3)] dark:shadow-[0_20px_50px_-15px_rgba(255,128,171,0.2)] relative overflow-hidden"
+              className="w-full max-w-md p-6 sm:p-8 rounded-3xl sm:rounded-[2rem] bg-card/80 backdrop-blur-xl border border-accent/30 shadow-[0_20px_50px_-15px_rgba(216,17,89,0.3)] dark:shadow-[0_20px_50px_-15px_rgba(255,128,171,0.2)] relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 -mt-10 -mr-10 w-32 h-32 bg-accent/20 blur-[40px] rounded-full pointer-events-none" />
 
@@ -129,20 +129,20 @@ export default function Hero() {
           x: 0, y: 0, skewX: 0, scale: 1, filter: "hue-rotate(0deg) invert(0%) blur(0px)"
         }}
         transition={{ duration: 1, ease: "easeInOut" }}
-        className="relative min-h-[calc(100vh-100px)] w-full flex items-center justify-center z-10 overflow-hidden"
+        className="relative min-h-[calc(100dvh-96px)] w-full flex items-center justify-center z-10 overflow-hidden"
       >
         
-        {/* Background Blueprint Grid */}
+        {/* Background Blueprint Grid (desktop lg+ only) */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 2.5, ease: "easeInOut" }}
-          className="absolute inset-0 z-0 pointer-events-none"
+          className="hidden lg:block absolute inset-0 z-0 pointer-events-none"
         >
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#d8115915_1px,transparent_1px),linear-gradient(to_bottom,#d8115915_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         </motion.div>
 
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10 py-12">
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10 py-8 sm:py-12">
           
           {/* ================= LEFT COLUMN: THE NARRATIVE ================= */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left mt-8 lg:mt-0 relative z-20">
@@ -188,7 +188,7 @@ export default function Hero() {
 
               <button
                 onClick={handleSystemReboot}
-                className={`inline-flex items-center justify-center shrink-0 w-max min-w-[240px] md:min-w-[260px] whitespace-nowrap gap-2 px-4 py-2 rounded-full border border-accent/30 font-mono text-xs md:text-sm shadow-[0_0_10px_rgba(255,128,171,0.1)] transition-colors cursor-pointer overflow-hidden ${
+                className={`inline-flex items-center justify-center shrink-0 w-max min-w-[220px] sm:min-w-[260px] min-h-[44px] whitespace-nowrap gap-2 px-4 py-2 rounded-full border border-accent/30 font-mono text-xs md:text-sm shadow-[0_0_10px_rgba(255,128,171,0.1)] transition-colors cursor-pointer overflow-hidden ${
                   isGlitching 
                     ? "bg-red-500/20 text-red-500 border-red-500" 
                     : "bg-background text-accent hover:bg-accent/10"
@@ -238,14 +238,14 @@ export default function Hero() {
             >
               <a
                 href="#work"
-                className="flex items-center gap-2 px-6 py-3.5 bg-accent text-white font-bold rounded-xl shadow-[0_5px_15px_rgba(216,17,89,0.3)] dark:shadow-[0_0_20px_rgba(255,128,171,0.4)] transition-all hover:-translate-y-1 group shrink-0"
+                className="min-h-[44px] flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 bg-accent text-white font-bold rounded-xl shadow-[0_5px_15px_rgba(216,17,89,0.3)] dark:shadow-[0_0_20px_rgba(255,128,171,0.4)] transition-all hover:-translate-y-1 group shrink-0"
               >
                 <Terminal className="w-4 h-4 shrink-0" />
                 <span className="whitespace-nowrap">Deploy &lt;Project /&gt;</span>
               </a>
               <a
                 href="#blueprint"
-                className="flex items-center gap-2 px-6 py-3.5 bg-background text-accent font-bold rounded-xl border border-accent/30 hover:bg-accent/10 transition-all hover:-translate-y-1 group shrink-0"
+                className="min-h-[44px] flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 bg-background text-accent font-bold rounded-xl border border-accent/30 hover:bg-accent/10 transition-all hover:-translate-y-1 group shrink-0"
               >
                 <span className="whitespace-nowrap">init_contact()</span>
                 <ChevronRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
@@ -253,12 +253,12 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* ================= RIGHT COLUMN: THE COMPOSITE MONITOR ================= */}
+          {/* ================= RIGHT COLUMN: THE COMPOSITE MONITOR (desktop lg+ only) ================= */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 3.5 }}
-            className="relative w-full h-[400px] lg:h-[500px] flex items-center justify-center lg:justify-end"
+            className="hidden lg:flex relative w-full lg:h-[500px] items-center justify-end"
           >
             {/* Glowing Background Orb */}
             <motion.div 

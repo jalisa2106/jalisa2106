@@ -100,7 +100,7 @@ export default function SkillsCloud() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   return (
-    <section id="skills" className="py-20 z-10 relative">      
+    <section id="skills" className="py-14 md:py-20 z-10 relative scroll-mt-24 sm:scroll-mt-32">      
       <style>{`
         @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes orbit-reverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
@@ -129,7 +129,7 @@ export default function SkillsCloud() {
           </p>
         </motion.div>
 
-        <div className={`relative w-full h-[400px] flex items-center justify-center my-12 pointer-events-none ${hoveredSkill ? 'is-paused' : ''}`}>
+        <div className={`relative w-full h-[310px] sm:h-[380px] md:h-[400px] flex items-center justify-center my-6 sm:my-12 pointer-events-none ${hoveredSkill ? 'is-paused' : ''}`}>
           <div className="relative flex items-center justify-center scale-75 md:scale-100">
             
             <div className="absolute z-50 w-32 h-32 rounded-full bg-[#fff0f3] border-2 border-accent/40 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(216,17,89,0.3)] backdrop-blur-md pointer-events-auto transition-colors duration-300">
@@ -228,7 +228,7 @@ export default function SkillsCloud() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
                 activeCategory.id === cat.id 
                   ? "bg-accent text-white shadow-[0_5px_15px_rgba(216,17,89,0.4)] scale-105" 
                   : "bg-[#fff0f3] text-accent border border-[#ffb3c6]/50 hover:bg-[#ffb3c6]/30"

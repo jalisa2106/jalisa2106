@@ -39,7 +39,7 @@ const cardVariants: Variants = {
 
 export default function OpenSource() {
   return (
-    <section id="contributions" className="py-20 relative z-10 scroll-mt-32">
+    <section id="contributions" className="py-14 md:py-20 relative z-10 scroll-mt-24 sm:scroll-mt-32">
       <div className="mb-12 text-center">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] mb-4">
           Open Source <span className="text-accent dark:drop-shadow-[0_0_10px_rgba(255,128,171,0.5)]">Contributions</span>
@@ -63,7 +63,7 @@ export default function OpenSource() {
             rel="noopener noreferrer"
             key={repo.name}
             variants={cardVariants} 
-            className="group relative p-6 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 shadow-sm hover:shadow-[0_15px_35px_-10px_rgba(216,17,89,0.2)] dark:hover:shadow-[0_15px_35px_-10px_rgba(255,128,171,0.1)] hover:border-accent/60 dark:hover:border-accent/40 transition-all duration-300 overflow-hidden block"
+            className="group relative p-5 sm:p-6 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 shadow-sm hover:shadow-[0_15px_35px_-10px_rgba(216,17,89,0.2)] dark:hover:shadow-[0_15px_35px_-10px_rgba(255,128,171,0.1)] hover:border-accent/60 dark:hover:border-accent/40 transition-all duration-300 overflow-hidden block"
           >
             <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 dark:bg-accent/10 rounded-full blur-3xl group-hover:bg-accent/15 dark:group-hover:bg-accent/20 transition-colors duration-500 pointer-events-none" />
             

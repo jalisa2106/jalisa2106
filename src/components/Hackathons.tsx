@@ -84,11 +84,11 @@ const cardVariants: Variants = {
 };
 
 const pillLink =
-  "flex items-center justify-center gap-2 px-4 py-2 bg-[#fff0f3] dark:bg-background/60 text-accent font-semibold rounded-full border border-[#ffb3c6]/50 dark:border-accent/30 hover:bg-accent hover:text-white transition-colors text-sm whitespace-nowrap";
+  "min-h-[44px] flex items-center justify-center gap-2 px-4 py-2 bg-[#fff0f3] dark:bg-background/60 text-accent font-semibold rounded-full border border-[#ffb3c6]/50 dark:border-accent/30 hover:bg-accent hover:text-white transition-colors text-sm whitespace-nowrap";
 
 export default function Hackathons() {
   return (
-    <section id="hackathons" className="py-20 relative z-10 scroll-mt-32">
+    <section id="hackathons" className="py-14 md:py-20 relative z-10 scroll-mt-24 sm:scroll-mt-32">
       <div className="mb-12 text-center">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] mb-4">
           Hackathon{" "}
@@ -116,7 +116,7 @@ export default function Hackathons() {
             <motion.article
               key={h.id}
               variants={cardVariants}
-              className="group relative flex flex-col p-6 md:p-8 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 shadow-sm hover:shadow-[0_15px_35px_-10px_rgba(216,17,89,0.2)] dark:hover:shadow-[0_15px_35px_-10px_rgba(255,128,171,0.1)] hover:border-accent/60 dark:hover:border-accent/40 transition-all duration-300 overflow-hidden"
+              className="group relative flex flex-col p-5 sm:p-6 md:p-8 rounded-3xl bg-card/60 backdrop-blur-md border border-[#ffb3c6]/40 dark:border-accent/20 shadow-sm hover:shadow-[0_15px_35px_-10px_rgba(216,17,89,0.2)] dark:hover:shadow-[0_15px_35px_-10px_rgba(255,128,171,0.1)] hover:border-accent/60 dark:hover:border-accent/40 transition-all duration-300 overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 dark:bg-accent/10 rounded-full blur-3xl group-hover:bg-accent/15 dark:group-hover:bg-accent/20 transition-colors duration-500 pointer-events-none" />
 
