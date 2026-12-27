@@ -79,6 +79,7 @@ I am a Computer Science and Engineering student at Charusat University with a pa
 
 ### Currently Working On
 <!--ACTIVE_START-->
+- [masteryOS](https://github.com/jalisa2106/masteryOS), last commit 2026-12-20
 <!--ACTIVE_END-->
 
 <p align="center">
