@@ -24,8 +24,7 @@ REPOS = """query($login:String!,$after:String){ user(login:$login){ id
    affiliations:[OWNER,COLLABORATOR,ORGANIZATION_MEMBER],
    ownerAffiliations:[OWNER,COLLABORATOR,ORGANIZATION_MEMBER]){
   pageInfo{hasNextPage endCursor}
-  nodes{ id name url isPrivate isFork primaryLanguage{name}
-   parent{ id name url isPrivate primaryLanguage{name} } }}}}"""
+  nodes{ id name url isPrivate isFork primaryLanguage{name} }}}}"""
 
 MERGED = """query($login:String!,$after:String){ user(login:$login){
  pullRequests(first:100,after:$after,states:MERGED){
@@ -36,15 +35,6 @@ HISTORY = """query($repo:ID!,$me:ID!,$after:String){ node(id:$repo){ ... on Repo
  defaultBranchRef{ target{ ... on Commit{ history(first:100,after:$after,author:{id:$me}){
   pageInfo{hasNextPage endCursor} nodes{oid messageHeadline committedDate}}}}}}}}"""
 
-def resolve_forks(repos):
-    """Swap each fork for its parent, so only merged work is counted."""
-    found = {}
-    for r in repos:
-        target = r.get("parent") if r.get("isFork") else r
-        if target:
-            found[target["id"]] = target
-    return list(found.values())
-
 def collect():
     repos, after = [], None
     while True:
@@ -54,7 +44,6 @@ def collect():
         if not page["hasNextPage"]:
             break
         after = page["endCursor"]
-    repos = resolve_forks(repos)
     # Upstream repos that merged your pull requests count too
     after = None
     while True:
