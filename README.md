@@ -75,6 +75,12 @@ I am a Computer Science and Engineering student at Charusat University with a pa
 
 ### GitHub Analytics
 
+<p align="center"><img src="assets/stats.svg" alt="GitHub stats" /></p>
+
+### Currently Working On
+<!--ACTIVE_START-->
+<!--ACTIVE_END-->
+
 <p align="center">
   <div align="center">
 
