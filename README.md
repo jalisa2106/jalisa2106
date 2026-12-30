@@ -79,11 +79,11 @@ I am a Computer Science and Engineering student at Charusat University with a pa
 
 ### Currently Working On
 <!--ACTIVE_START-->
+- [masteryOS](https://github.com/jalisa2106/masteryOS), last commit 2026-12-30
 - [Greece-Explorer](https://github.com/jalisa2106/Greece-Explorer), last commit 2026-12-27
 - [Skeleton-API](https://github.com/jalisa2106/Skeleton-API), last commit 2026-12-27
 - [ByteBack](https://github.com/jalisa2106/ByteBack), last commit 2026-12-27
 - [asset-flow](https://github.com/jalisa2106/asset-flow), last commit 2026-12-27
-- [portfolio-24dcs049](https://github.com/jalisa2106/portfolio-24dcs049), last commit 2026-12-27
 <!--ACTIVE_END-->
 
 <p align="center">
